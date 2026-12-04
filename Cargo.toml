@@ -1,0 +1,11 @@
+[package]
+name = "blinkpad"
+version = "0.1.0"
+edition = "2024"
+description = "Software PWM, color mixing, and full LED control for Linux ThinkPads"
+repository = "https://github.com/matti/blinkpad"
+license = "MIT"
+publish = false
+
+[dependencies]
+libc = "0.2"

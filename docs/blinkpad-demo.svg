@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="blinkpad ThinkPad LED and software PWM demo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f14"/>
+      <stop offset="100%" stop-color="#131922"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e232a"/>
+      <stop offset="100%" stop-color="#14181e"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10151c"/>
+      <stop offset="100%" stop-color="#090c10"/>
+    </linearGradient>
+    <filter id="glow-white" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-orange" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-red" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-green" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="2" y="2" width="876" height="426" rx="16" fill="url(#bg)" stroke="#2a323d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700">blinkpad</text>
+  <text x="142" y="38" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">ThinkPad LED control + 100 Hz software PWM</text>
+
+  <!-- ================= THINKPAD SCREEN ================= -->
+  <g transform="translate(80, 62)">
+    <!-- Lid/bezel -->
+    <rect x="24" y="0" width="440" height="148" rx="10" fill="#171b21" stroke="#303844" stroke-width="1.5"/>
+    <!-- Communications bar bump -->
+    <rect x="194" y="-7" width="100" height="10" rx="4" fill="#1b2028" stroke="#303844" stroke-width="1"/>
+    <!-- Screen area -->
+    <rect x="34" y="14" width="420" height="124" rx="4" fill="url(#screen)" stroke="#232a34" stroke-width="1"/>
+
+    <!-- Webcam lens + Privacy LED -->
+    <circle cx="244" cy="3" r="3" fill="#0b0e12" stroke="#3d4654" stroke-width="0.9"/>
+    <circle cx="262" cy="3" r="3" fill="#2b313a"/>
+    <circle cx="262" cy="3" r="3.4" fill="#f8fafc" filter="url(#glow-white)">
+      <animate attributeName="opacity" values="0.08;0.08;1;0.08;0.08" keyTimes="0;0.28;0.48;0.68;1" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Terminal mockup inside screen -->
+    <text x="52" y="42" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">$ sudo blinkpad wave --hz 100</text>
+    <text x="52" y="64" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">esc (LED 6)   mute (F1)   mic (F4)   cam   power   lid</text>
+    <text x="52" y="88" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">$ sudo blinkpad mix 55 --breathe</text>
+    <text x="52" y="108" fill="#ffa657" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">side-orange (LED 1) + side-white (LED 2) -> warm amber</text>
+    <text x="52" y="127" fill="#a5d6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">$ blinkpad green --seconds 3</text>
+
+    <!-- Callout: Camera LED -->
+    <line x1="266" y1="1" x2="314" y2="-16" stroke="#485363" stroke-width="1"/>
+    <text x="319" y="-12" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">cam (INT3472 GPIO)</text>
+  </g>
+
+  <!-- Hinge -->
+  <rect x="130" y="210" width="388" height="6" rx="2" fill="#0d1015" stroke="#28303b" stroke-width="1"/>
+
+  <!-- ================= THINKPAD KEYBOARD DECK ================= -->
+  <g transform="translate(56, 216)">
+    <!-- Base deck -->
+    <rect x="0" y="0" width="536" height="178" rx="12" fill="url(#chassis)" stroke="#333c48" stroke-width="1.5"/>
+
+    <!-- Left side USB-C charging LED (dual-channel orange + white color mix!) -->
+    <rect x="-5" y="42" width="6" height="18" rx="2.5" fill="#2b313a"/>
+    <rect x="-6" y="42" width="7" height="18" rx="3" fill="#f97316" filter="url(#glow-orange)">
+      <animate attributeName="fill" values="#f97316;#fbbf24;#f8fafc;#fbbf24;#f97316" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.95;0.85;1;0.85;0.95" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Side LED callout -->
+    <line x1="-8" y1="51" x2="-30" y2="51" stroke="#485363" stroke-width="1"/>
+    <text x="-44" y="34" fill="#ffa657" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start">side</text>
+    <text x="-44" y="46" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">LED 1+2</text>
+
+    <!-- Power button (top-right of deck: white PWM + fingerprint green phase!) -->
+    <g transform="translate(490, 12)">
+      <rect x="0" y="0" width="24" height="24" rx="5" fill="#10141a" stroke="#3b4452" stroke-width="1.2"/>
+      <!-- White power LED -->
+      <circle cx="12" cy="12" r="4.2" fill="#f8fafc" filter="url(#glow-white)">
+        <animate attributeName="opacity" values="0.15;0.15;1;0.15;0;0;0.15" keyTimes="0;0.42;0.58;0.72;0.74;0.94;1" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Fingerprint green LED -->
+      <circle cx="12" cy="12" r="4.6" fill="#22c55e" filter="url(#glow-green)">
+        <animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.42;0.58;0.72;0.76;0.94;1" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Function row (Esc, F1..F12) -->
+    <g transform="translate(26, 16)">
+      <!-- Esc key + FnLock LED 6 -->
+      <rect x="0" y="0" width="34" height="18" rx="3" fill="#11151b" stroke="#2c3440" stroke-width="1"/>
+      <text x="5" y="13" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5">Esc</text>
+      <circle cx="28" cy="5.5" r="2.3" fill="#f8fafc" filter="url(#glow-white)">
+        <animate attributeName="opacity" values="1;0.1;0.1;0.1;1" keyTimes="0;0.24;0.5;0.82;1" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- F1 Mute + orange LED -->
+      <rect x="42" y="0" width="32" height="18" rx="3" fill="#11151b" stroke="#2c3440" stroke-width="1"/>
+      <text x="47" y="13" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5">F1</text>
+      <circle cx="68" cy="5.5" r="2.3" fill="#fb923c" filter="url(#glow-orange)">
+        <animate attributeName="opacity" values="0.1;1;0.1;0.1;0.1" keyTimes="0;0.18;0.38;0.7;1" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- F2, F3 -->
+      <rect x="78" y="0" width="30" height="18" rx="3" fill="#11151b" stroke="#262d38" stroke-width="1"/>
+      <rect x="112" y="0" width="30" height="18" rx="3" fill="#11151b" stroke="#262d38" stroke-width="1"/>
+
+      <!-- F4 MicMute + orange LED -->
+      <rect x="146" y="0" width="32" height="18" rx="3" fill="#11151b" stroke="#2c3440" stroke-width="1"/>
+      <text x="151" y="13" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5">F4</text>
+      <circle cx="172" cy="5.5" r="2.3" fill="#fb923c" filter="url(#glow-orange)">
+        <animate attributeName="opacity" values="0.1;0.1;1;0.1;0.1" keyTimes="0;0.16;0.34;0.54;1" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- F5..F12 filler keys -->
+      <rect x="184" y="0" width="30" height="18" rx="3" fill="#11151b" stroke="#262d38" stroke-width="1"/>
+      <rect x="218" y="0" width="30" height="18" rx="3" fill="#11151b" stroke="#262d38" stroke-width="1"/>
+      <rect x="252" y="0" width="30" height="18" rx="3" fill="#11151b" stroke="#262d38" stroke-width="1"/>
+      <rect x="286" y="0" width="30" height="18" rx="3" fill="#11151b" stroke="#262d38" stroke-width="1"/>
+      <rect x="322" y="0" width="30" height="18" rx="3" fill="#11151b" stroke="#262d38" stroke-width="1"/>
+      <rect x="356" y="0" width="30" height="18" rx="3" fill="#11151b" stroke="#262d38" stroke-width="1"/>
+      <rect x="390" y="0" width="30" height="18" rx="3" fill="#11151b" stroke="#262d38" stroke-width="1"/>
+      <rect x="424" y="0" width="32" height="18" rx="3" fill="#11151b" stroke="#262d38" stroke-width="1"/>
+    </g>
+
+    <!-- Main keyboard rows -->
+    <g transform="translate(26, 40)">
+      <!-- Row 1 -->
+      <rect x="0" y="0" width="456" height="17" rx="3" fill="#11151b" stroke="#232a34" stroke-width="1"/>
+      <!-- Row 2 -->
+      <rect x="0" y="21" width="456" height="17" rx="3" fill="#11151b" stroke="#232a34" stroke-width="1"/>
+      <!-- Row 3 with Caps Lock -->
+      <rect x="0" y="42" width="52" height="17" rx="3" fill="#11151b" stroke="#2c3440" stroke-width="1"/>
+      <text x="6" y="53.5" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8">Caps</text>
+      <circle cx="44" cy="48" r="2.2" fill="#f8fafc" filter="url(#glow-white)">
+        <animate attributeName="opacity" values="0.15;0.15;0.9;0.9;0.15" keyTimes="0;0.45;0.48;0.72;0.75" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="56" y="42" width="400" height="17" rx="3" fill="#11151b" stroke="#232a34" stroke-width="1"/>
+      <!-- Row 4 -->
+      <rect x="0" y="63" width="456" height="17" rx="3" fill="#11151b" stroke="#232a34" stroke-width="1"/>
+      <!-- Iconic Red TrackPoint -->
+      <circle cx="218" cy="49" r="6.5" fill="#e11d48" stroke="#881337" stroke-width="1.2"/>
+      <circle cx="216.5" cy="47.5" r="1.5" fill="#fda4af" opacity="0.7"/>
+    </g>
+
+    <!-- TrackPoint buttons + Trackpad -->
+    <g transform="translate(184, 126)">
+      <rect x="0" y="0" width="50" height="8" rx="2" fill="#151920" stroke="#2c3440" stroke-width="1"/>
+      <rect x="54" y="0" width="32" height="8" rx="2" fill="#151920" stroke="#2c3440" stroke-width="1"/>
+      <rect x="90" y="0" width="50" height="8" rx="2" fill="#151920" stroke="#2c3440" stroke-width="1"/>
+      <line x1="12" y1="2.5" x2="38" y2="2.5" stroke="#e11d48" stroke-width="1.2"/>
+      <line x1="102" y1="2.5" x2="128" y2="2.5" stroke="#e11d48" stroke-width="1.2"/>
+      <rect x="0" y="12" width="140" height="32" rx="5" fill="#12161d" stroke="#2c3440" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- ================= RIGHT PANEL: LID DOT + LEGEND ================= -->
+  <g transform="translate(620, 62)">
+    <!-- Lid ThinkPad logo inset -->
+    <rect x="0" y="0" width="230" height="118" rx="10" fill="#151920" stroke="#2c3440" stroke-width="1.2"/>
+    <text x="16" y="24" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">LID LOGO DOT (LED 10)</text>
+
+    <!-- Stylized ThinkPad logo with glowing red i-dot -->
+    <g transform="translate(26, 76)">
+      <text x="0" y="0" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5">Th</text>
+      <!-- stem of i -->
+      <rect x="39" y="-17" width="5.2" height="17" fill="#c9d1d9"/>
+      <!-- glowing red i-dot -->
+      <circle cx="41.6" cy="-24" r="4.6" fill="#ef4444" filter="url(#glow-red)">
+        <animate attributeName="opacity" values="0.12;0.12;1;0.12" keyTimes="0;0.52;0.74;0.96" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="48" y="0" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5">nkPad</text>
+    </g>
+
+    <!-- Live Channel Legend Card -->
+    <rect x="0" y="136" width="230" height="196" rx="10" fill="#11161d" stroke="#2c3440" stroke-width="1.2"/>
+    <text x="16" y="160" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">CHANNELS (100 HZ PWM)</text>
+
+    <!-- Row 1: Esc -->
+    <circle cx="22" cy="182" r="4" fill="#f8fafc" filter="url(#glow-white)">
+      <animate attributeName="opacity" values="1;0.15;0.15;1" keyTimes="0;0.24;0.82;1" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="36" y="186" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">esc</text>
+    <text x="112" y="186" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">EC LED 6</text>
+
+    <!-- Row 2: F1 / F4 -->
+    <circle cx="22" cy="206" r="4" fill="#fb923c" filter="url(#glow-orange)">
+      <animate attributeName="opacity" values="0.15;1;0.15;0.15" keyTimes="0;0.26;0.52;1" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="36" y="210" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">mute / mic</text>
+    <text x="112" y="210" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">F1 / F4</text>
+
+    <!-- Row 3: Camera -->
+    <circle cx="22" cy="230" r="4" fill="#f8fafc" filter="url(#glow-white)">
+      <animate attributeName="opacity" values="0.15;0.15;1;0.15;0.15" keyTimes="0;0.28;0.48;0.68;1" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="36" y="234" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">cam</text>
+    <text x="112" y="234" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">privacy_led</text>
+
+    <!-- Row 4: Power white + green -->
+    <circle cx="22" cy="254" r="4" fill="#f8fafc" filter="url(#glow-white)">
+      <animate attributeName="opacity" values="0.15;1;0;0;0.15" keyTimes="0;0.58;0.74;0.94;1" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="22" cy="254" r="4.2" fill="#22c55e" filter="url(#glow-green)">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.72;0.76;0.94;1" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="36" y="258" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">power</text>
+    <text x="112" y="258" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">white + green</text>
+
+    <!-- Row 5: Lid red -->
+    <circle cx="22" cy="278" r="4" fill="#ef4444" filter="url(#glow-red)">
+      <animate attributeName="opacity" values="0.15;0.15;1;0.15" keyTimes="0;0.52;0.74;0.96" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="36" y="282" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">lid</text>
+    <text x="112" y="282" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">EC LED 10</text>
+
+    <!-- Row 6: Side color blend -->
+    <circle cx="22" cy="302" r="4.2" fill="#f97316" filter="url(#glow-orange)">
+      <animate attributeName="fill" values="#f97316;#fbbf24;#f8fafc;#fbbf24;#f97316" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="36" y="306" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">side mix</text>
+    <text x="112" y="306" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">LED 1 + 2</text>
+  </g>
+</svg>
